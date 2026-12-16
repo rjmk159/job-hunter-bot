@@ -1,0 +1,16 @@
+{
+  "ROLE_REGEX": "front[\\s-]?end|\\bui\\b|\\bweb\\b|react|javascript|typescript|next\\.?js|design system|frontend|reactjs|react\\.js|web[\\s-]?developer",
+  "SENIORITY_REGEX": "senior|\\bsr\\.?\\b|staff|lead|\\bsde[\\s-]?(3|iii)\\b|engineer[\\s-]?(3|iii)\\b|computer scientist|\\blmts\\b|\\bsmts\\b|architect|tech lead",
+  "EXCLUDE_REGEX": "principal|intern|manager|director|head of|\\bvp\\b|\\bqa\\b|sdet|test engineer|designer|recruit|android|\\bios\\b|sales|marketing|support|specialist|strategy|security|gateway|product lead|product owner|engineer in test",
+  "LOCATION_REGEX": "\\bindia\\b|bengaluru|bangalore|hyderabad|mumbai|gurgaon|gurugram|noida|new delhi|delhi ncr|\\bIND\\b|\\bIN -|remote.?-?.?in\\b|worldwide",
+  "INCLUDE_FULLSTACK": "true",
+  "WORK_MODE": "any",
+  "REMOTE_ONLY": "false",
+  "CRON_SCHEDULES": "0 7 * * *;30 8 * * *;0 9 * * *;0 10 * * *;30 11 * * *;0 13 * * *;30 14 * * *;0 16 * * *;15 16 * * *;30 17 * * *;0 19 * * *;0 21 * * *",
+  "TZ": "Asia/Kolkata",
+  "CONCURRENCY": "6",
+  "REQUEST_TIMEOUT_MS": "20000",
+  "NOTIFY_EVERY_RUN": "true",
+  "SCHEDULE_ENABLED": "false",
+  "MAX_AGE_DAYS": "60"
+}

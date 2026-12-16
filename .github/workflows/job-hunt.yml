@@ -1,0 +1,40 @@
+# Runs the bot 10 times a day on GitHub's servers, so your laptop can stay off.
+# Times are UTC; they equal 7:00, 8:30, 10:00, 11:30, 13:00, 14:30, 16:00, 17:30, 19:00, 21:00 IST.
+name: job-hunt
+on:
+  schedule:
+    - cron: '30 1 * * *'
+    - cron: '0 3 * * *'
+    - cron: '30 4 * * *'
+    - cron: '0 6 * * *'
+    - cron: '30 7 * * *'
+    - cron: '0 9 * * *'
+    - cron: '30 10 * * *'
+    - cron: '0 12 * * *'
+    - cron: '30 13 * * *'
+    - cron: '30 15 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: job-hunt
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --omit=dev --no-audit --no-fund
+      - run: npm run once
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      - name: Save state so the next run knows what is new
+        run: |
+          git config user.name job-bot
+          git config user.email job-bot@users.noreply.github.com
+          git add -f data
+          git commit -m "job run $(date -u +%FT%TZ)" || echo "no changes"
+          git push

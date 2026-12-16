@@ -1,0 +1,39 @@
+{
+  "name": "job-hunter-bot",
+  "version": "1.0.0",
+  "description": "Searches 300+ company career boards for Senior/Staff/Lead frontend roles in India, 10 times a day, and alerts you about new ones.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node scripts/ensure-ui.js && node src/index.js",
+    "once": "node src/run.js",
+    "discover": "node src/run.js --discover-only",
+    "report": "node src/report.js",
+    "test-telegram": "node src/test-telegram.js",
+    "ui": "node scripts/ensure-ui.js && node src/index.js --no-initial-run",
+    "build:ui": "vite build",
+    "dev:ui": "vite",
+    "radar": "node src/radar/cli.js",
+    "radar:rescan": "node src/radar/cli.js --rescan",
+    "radar:import": "node src/radar/cli.js --import"
+  },
+  "dependencies": {
+    "node-cron": "^3.0.3"
+  },
+  "optionalDependencies": {
+    "nodemailer": "^6.9.14"
+  },
+  "devDependencies": {
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "@mui/icons-material": "^6.4.0",
+    "@mui/material": "^6.4.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.11"
+  }
+}

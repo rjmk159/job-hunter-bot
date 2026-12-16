@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Job Hunter Bot</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f46e5%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%237c3aed%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23db2777%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23g%29%22/%3E%20%3Cg%20transform%3D%22rotate%2845%2032%2032%29%22%20fill%3D%22%23fff%22%3E%20%3Cpath%20d%3D%22M32%208c7%206%2010%2014%2010%2024v10H22V32c0-10%203-18%2010-24z%22/%3E%20%3Cpath%20d%3D%22M22%2034l-7%209v5l7-4zM42%2034l7%209v5l-7-4z%22/%3E%20%3Cpath%20d%3D%22M27%2044h10l-2%206h-6z%22%20fill%3D%22%23fde68a%22/%3E%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%224.5%22%20fill%3D%22%237c3aed%22/%3E%20%3C/g%3E%20%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --ink: #16181d; --muted: #646b78; --line: #e3e6eb;
+    --accent: #2f5bea; --accent-soft: #e8eefe; --ok: #137a4b; --ok-soft: #e4f5ec; --bad: #b42318; --bad-soft: #fdecea;
+    --radius: 10px; font-family: ui-sans-serif, -apple-system, "Segoe UI", Inter, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111317; --panel: #1a1d23; --ink: #e9ebef; --muted: #9aa1ad; --line: #2b3038;
+      --accent: #7c9cff; --accent-soft: #232c45; --ok: #5ccf96; --ok-soft: #173327; --bad: #ff8a7a; --bad-soft: #3a1f1c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.45; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+  #status { margin-left: auto; color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .bar { width: 160px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+  nav { display: flex; gap: 4px; padding: 0 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  nav button { border: 0; background: none; padding: 11px 12px; color: var(--muted); font: inherit; cursor: pointer; border-bottom: 2px solid transparent; }
+  nav button.on { color: var(--ink); border-color: var(--accent); font-weight: 600; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+  section { display: none; } section.on { display: block; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 14px; margin: 0 0 4px; }
+  .card p.help { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  label { display: block; font-weight: 550; margin: 12px 0 4px; font-size: 13px; }
+  input[type=text], input[type=password], input[type=time], input[type=number], select, textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--ink); font: inherit; }
+  textarea { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; min-height: 58px; resize: vertical; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 14px; border-radius: 7px; font: inherit; cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.small { padding: 3px 9px; font-size: 12px; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .toggle { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 550; padding: 8px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td input, td select { padding: 4px 6px; font-size: 12.5px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; background: var(--accent-soft); color: var(--accent); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .muted { color: var(--muted); }
+  .stars { color: #d99a00; letter-spacing: 1px; }
+  .scroll { max-height: 62vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .chip { display: flex; align-items: center; gap: 6px; background: var(--accent-soft); border-radius: 8px; padding: 4px 6px 4px 10px; }
+  .chip button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 15px; }
+  #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #toast.on { opacity: 1; }
+  .result { margin-top: 10px; padding: 10px 12px; border-radius: 8px; display: none; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+  .stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+  @media (max-width: 760px) { .grid2, .stats { grid-template-columns: 1fr 1fr; } main { padding: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Job Hunter Bot</h1>
+  <div id="status"><span id="statusText">Loading…</span><div class="bar"><i id="barFill"></i></div>
+    <button class="btn primary" id="runBtn">Run now</button></div>
+</header>
+<nav id="tabs">
+  <button data-tab="jobs" class="on">Jobs</button>
+  <button data-tab="filters">Filters</button>
+  <button data-tab="schedule">Schedule</button>
+  <button data-tab="alerts">Alerts</button>
+  <button data-tab="companies">Companies</button>
+  <button data-tab="runs">Run history</button>
+  <button data-tab="radar">Radar</button>
+</nav>
+<main>
+  <!-- JOBS -->
+  <section id="jobs" class="on">
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <div class="row">
+        <input type="text" id="jobSearch" placeholder="Search company, title or location" style="max-width:320px" />
+        <select id="jobStatus" style="max-width:150px"><option value="open">Open</option><option value="closed">Closed</option><option value="all">All</option></select>
+        <select id="jobFit" style="max-width:150px"><option value="0">Any fit</option><option value="2">★★ and up</option><option value="3">★★★ only</option></select>
+        <select id="jobWithin" style="max-width:160px"><option value="0">Posted: any time</option><option value="1">Last 1 hour</option><option value="5">Last 5 hours</option><option value="10">Last 10 hours</option><option value="24">Last 1 day</option><option value="48">Last 2 days</option><option value="72">Last 3 days</option><option value="168">Last week</option><option value="336">Last 2 weeks</option><option value="720" selected>Last month</option></select>
+        <select id="jobSort" style="max-width:210px"><option value="relevant">Sort: most relevant</option><option value="posted" selected>Sort: most recently posted</option><option value="found">Sort: most recently found</option></select>
+        <label class="toggle"><input type="checkbox" id="showHidden" /> Show hidden</label>
+        <a class="btn" href="#" id="csvBtn" style="margin-left:auto">Download CSV</a>
+      </div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Fit</th><th>Company</th><th>Role</th><th>Location</th><th>Posted</th><th>First seen</th><th>Status</th><th></th></tr></thead><tbody id="jobRows"></tbody></table></div>
+  </section>
+
+  <!-- FILTERS -->
+  <section id="filters">
+    <div class="card">
+      <h2>Which roles count as a match</h2>
+      <p class="help">A role matches when its location matches, its title has a seniority word AND a role word, and nothing from the exclude list. Each box is a regular expression, case-insensitive, with alternatives separated by <code>|</code>.</p>
+      <label>Role words (title must contain one)</label><textarea id="ROLE_REGEX"></textarea>
+      <label>Seniority words (title must contain one)</label><textarea id="SENIORITY_REGEX"></textarea>
+      <label>Exclude words (any of these drops the role)</label><textarea id="EXCLUDE_REGEX"></textarea>
+      <label>Locations</label><textarea id="LOCATION_REGEX"></textarea>
+      <label class="toggle"><input type="checkbox" id="INCLUDE_FULLSTACK" /> Include full-stack roles even without a frontend word</label>
+      <label>Work mode</label><select id="WORK_MODE" style="max-width:260px"><option value="any">Remote and office</option><option value="remote">Remote only</option><option value="onsite">Office / hybrid only</option></select>
+      <label>Ignore postings older than (days, 0 = no limit)</label><input id="MAX_AGE_DAYS" type="number" min="0" style="max-width:160px" />
+      <div class="row" style="margin-top:14px"><button class="btn primary" data-save="filters">Save filters</button><button class="btn" id="resetFilters">Restore defaults</button></div>
+    </div>
+    <div class="card">
+      <h2>Try a job title</h2>
+      <p class="help">Checks a title against the saved filters. Save first if you just changed them.</p>
+      <div class="grid2">
+        <div><label>Title</label><input type="text" id="tTitle" value="Staff Software Engineer - Frontend" /></div>
+        <div><label>Location</label><input type="text" id="tLoc" value="Bengaluru, India" /></div>
+      </div>
+      <div class="row" style="margin-top:12px"><label class="toggle"><input type="checkbox" id="tRemote" /> Marked remote</label><button class="btn" id="tBtn">Test</button></div>
+      <div class="result" id="tResult"></div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="card">
+      <h2>Run times</h2>
+      <p class="help">The bot checks every company at these times. Changes apply right away, with no restart.</p>
+      <label class="toggle"><input type="checkbox" id="SCHEDULE_ENABLED" /> Scheduled runs on (turn off to run only with <b>Run now</b>)</label>
+      <div class="chips" id="timeChips"></div>
+      <div class="row"><input type="time" id="newTime" style="max-width:140px" /><button class="btn" id="addTime">Add time</button>
+        <label class="toggle" style="margin-left:16px"><input type="checkbox" id="weekdaysOnly" /> Weekdays only</label></div>
+      <label>Timezone</label><input type="text" id="TZ" style="max-width:260px" />
+      <details style="margin-top:12px"><summary class="muted">Advanced: raw cron expressions</summary>
+        <textarea id="CRON_SCHEDULES" style="margin-top:8px"></textarea>
+        <p class="help">Separate entries with <code>;</code>. If you edit this box, it overrides the times above.</p></details>
+      <div class="grid2">
+        <div><label>Companies checked at the same time</label><input type="number" id="CONCURRENCY" min="1" max="20" /></div>
+        <div><label>Request timeout (ms)</label><input type="number" id="REQUEST_TIMEOUT_MS" min="2000" step="1000" /></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" data-save="schedule">Save schedule</button></div>
+    </div>
+  </section>
+
+  <!-- ALERTS -->
+  <section id="alerts">
+    <div class="card">
+      <h2>Telegram</h2>
+      <p class="help">Bot token from @BotFather, and your chat id. Secrets are stored only in your local <code>.env</code> file.</p>
+      <div class="grid2">
+        <div><label>Bot token</label><input type="password" id="TELEGRAM_BOT_TOKEN" autocomplete="off" /></div>
+        <div><label>Chat id</label><input type="text" id="TELEGRAM_CHAT_ID" /></div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="NOTIFY_EVERY_RUN" /> Send a summary after every run, even with nothing new</label>
+      <div class="row" style="margin-top:12px"><button class="btn primary" data-save="alerts">Save</button><button class="btn" id="tgTest">Send test message</button></div>
+    </div>
+    <div class="card">
+      <h2>Slack</h2>
+      <label>Incoming webhook URL</label><input type="password" id="SLACK_WEBHOOK_URL" autocomplete="off" />
+    </div>
+    <div class="card">
+      <h2>Email</h2>
+      <p class="help">Needs <code>npm install nodemailer</code>. For Gmail, use smtp.gmail.com, port 587 and an app password.</p>
+      <div class="grid2">
+        <div><label>SMTP host</label><input type="text" id="SMTP_HOST" /></div>
+        <div><label>Port</label><input type="number" id="SMTP_PORT" /></div>
+        <div><label>Username</label><input type="text" id="SMTP_USER" /></div>
+        <div><label>Password</label><input type="password" id="SMTP_PASS" autocomplete="off" /></div>
+        <div><label>Send alerts to</label><input type="text" id="EMAIL_TO" /></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" data-save="alerts">Save</button></div>
+    </div>
+  </section>
+
+  <!-- COMPANIES -->
+  <section id="companies">
+    <div class="card">
+      <div class="row">
+        <input type="text" id="coSearch" placeholder="Filter companies" style="max-width:260px" />
+        <select id="coSystem" style="max-width:180px"><option value="">All systems</option></select>
+        <span class="muted" id="coCount"></span>
+        <span style="margin-left:auto" class="row"><button class="btn" id="coAdd">Add company</button>
+          <button class="btn" id="coReset">Restore default list</button><button class="btn primary" id="coSave">Save companies</button></span>
+      </div>
+      <p class="help" style="margin-top:10px">
+        <b>auto</b> = the bot finds the board itself. <b>manual</b> = a career site the bot can't read: put the URL in the id field and it appears in reports for you to check.
+        Workday id format: <code>host|tenant|site</code>. Unticking <b>On</b> skips a company without deleting it.</p>
+    </div>
+    <div class="scroll"><table><thead><tr><th>On</th><th>Company</th><th>System</th><th>Board id / URL</th><th>Found board</th><th></th></tr></thead><tbody id="coRows"></tbody></table></div>
+  </section>
+
+  <!-- RUNS -->
+  <section id="runs">
+    <div class="card"><h2>Last 30 runs</h2><p class="help">"Board not found" usually means a company moved job boards. Fix its row under Companies.</p>
+      <table><thead><tr><th>When</th><th>Boards read</th><th>New</th><th>Closed</th><th>Errors</th><th>Not found</th></tr></thead><tbody id="runRows"></tbody></table></div>
+    <div class="card"><h2>Reset</h2><p class="help">Forget every role seen so far. The next run then reports everything as new.</p>
+      <button class="btn" id="resetJobs">Forget seen roles</button></div>
+  </section>
+  <!-- RADAR: separate sources and filters (config/radar.json); full settings are on the main page -->
+  <section id="radar">
+    <div class="card">
+      <div class="row"><b style="flex:1">Job Radar</b><span class="muted" id="radarStatus"></span>
+        <button class="btn" id="radarRescan">Re-scan</button><button class="btn primary" id="radarRun">Check now</button></div>
+      <div class="row" style="margin-top:10px"><input type="text" id="radarSearch" placeholder="Search title, company, location" style="max-width:320px" />
+        <select id="radarSource" style="max-width:200px"><option value="">All sources</option></select></div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Role</th><th>Company</th><th>Location</th><th>Source</th><th>Found</th></tr></thead><tbody id="radarRows"></tbody></table></div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || r.statusText);
+  return d;
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
+const stars = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
+const fmt = (iso) => iso ? new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+
+// Tabs
+$('#tabs').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main section').forEach((s) => s.classList.toggle('on', s.id === b.dataset.tab));
+  if (b.dataset.tab === 'companies' && !companies.length) loadCompanies();
+};
+
+// ---------- Settings ----------
+const FIELDS = {
+  filters: ['ROLE_REGEX', 'SENIORITY_REGEX', 'EXCLUDE_REGEX', 'LOCATION_REGEX', 'INCLUDE_FULLSTACK', 'WORK_MODE', 'MAX_AGE_DAYS'],
+  schedule: ['SCHEDULE_ENABLED', 'CRON_SCHEDULES', 'TZ', 'CONCURRENCY', 'REQUEST_TIMEOUT_MS'],
+  alerts: ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'NOTIFY_EVERY_RUN', 'SLACK_WEBHOOK_URL', 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'EMAIL_TO']
+};
+let settings = {}, cronDirty = false;
+async function loadSettings() {
+  settings = await api('/api/settings');
+  for (const k of Object.values(FIELDS).flat()) {
+    const el = document.getElementById(k); if (!el) continue;
+    if (el.type === 'checkbox') el.checked = settings[k] === 'true'; else el.value = settings[k] ?? '';
+  }
+  renderTimes(); cronDirty = false;
+}
+function collect(group) {
+  const out = {};
+  for (const k of FIELDS[group]) {
+    const el = document.getElementById(k);
+    out[k] = el.type === 'checkbox' ? String(el.checked) : el.value;
+  }
+  return out;
+}
+document.querySelectorAll('[data-save]').forEach((b) => b.onclick = async () => {
+  const group = b.dataset.save;
+  const body = collect(group);
+  if (group === 'schedule' && !cronDirty) body.CRON_SCHEDULES = timesToCron();
+  try { await api('/api/settings', body); toast('Saved'); await loadSettings(); refreshStatus(); }
+  catch (e) { toast('Not saved: ' + e.message); }
+});
+$('#resetFilters').onclick = async () => {
+  if (!confirm('Restore the default filters?')) return;
+  const def = { ROLE_REGEX: '', SENIORITY_REGEX: '', EXCLUDE_REGEX: '', LOCATION_REGEX: '', INCLUDE_FULLSTACK: 'true', WORK_MODE: 'any', MAX_AGE_DAYS: '30' };
+  await api('/api/settings', def); await loadSettings(); toast('Defaults restored');
+};
+
+// Schedule chips <-> cron
+let times = [];
+function renderTimes() {
+  const parts = (settings.CRON_SCHEDULES || '').split(';').map((s) => s.trim()).filter(Boolean);
+  times = []; let weekdays = parts.length > 0;
+  for (const p of parts) {
+    const m = p.match(/^(\d+) (\d+) \* \* (\*|1-5)$/);
+    if (!m) continue;
+    times.push(`${m[2].padStart(2, '0')}:${m[1].padStart(2, '0')}`);
+    if (m[3] !== '1-5') weekdays = false;
+  }
+  $('#weekdaysOnly').checked = weekdays && times.length > 0;
+  drawChips();
+}
+function drawChips() {
+  times.sort();
+  $('#timeChips').innerHTML = times.map((t, i) => `<span class="chip">${t}<button data-i="${i}" title="Remove">×</button></span>`).join('') || '<span class="muted">No run times. The bot only runs when you press Run now.</span>';
+}
+$('#timeChips').onclick = (e) => { const b = e.target.closest('button'); if (b) { times.splice(+b.dataset.i, 1); drawChips(); } };
+$('#addTime').onclick = () => { const v = $('#newTime').value; if (v && !times.includes(v)) { times.push(v); drawChips(); } };
+$('#CRON_SCHEDULES').oninput = () => cronDirty = true;
+function timesToCron() {
+  const d = $('#weekdaysOnly').checked ? '1-5' : '*';
+  return times.map((t) => { const [h, m] = t.split(':').map(Number); return `${m} ${h} * * ${d}`; }).join(';');
+}
+
+// Alerts test
+$('#tgTest').onclick = async () => {
+  try { await api('/api/settings', collect('alerts')); await api('/api/test-telegram', {}); toast('Sent. Check Telegram.'); }
+  catch (e) { toast('Failed: ' + e.message); }
+};
+
+// Filter tester
+$('#tBtn').onclick = async () => {
+  const r = await api('/api/test-filter', { title: $('#tTitle').value, location: $('#tLoc').value, remote: $('#tRemote').checked });
+  const el = $('#tResult'); el.style.display = 'block';
+  el.style.background = r.match ? 'var(--ok-soft)' : 'var(--bad-soft)'; el.style.color = r.match ? 'var(--ok)' : 'var(--bad)';
+  el.innerHTML = r.match ? `Match <span class="stars">${stars(r.fit)}</span>` : 'No match: ' + esc(r.why.join(', '));
+};
+
+// ---------- Jobs ----------
+let jobs = [], runs = [];
+async function loadJobs() {
+  ({ jobs, runs } = await api('/api/jobs'));
+  drawJobs(); drawRuns();
+}
+function drawJobs() {
+  const q = $('#jobSearch').value.toLowerCase(), st = $('#jobStatus').value, minFit = +$('#jobFit').value, showHidden = $('#showHidden').checked, within = +$('#jobWithin').value;
+  const list = jobs.filter((j) => (st === 'all' || j.status === st) && j.fit >= minFit && (showHidden || !j.hidden)
+    && (!within || (j.postedTime && Date.now() - new Date(j.postedTime).getTime() <= within * 3600000))
+    && (!q || `${j.company} ${j.title} ${j.location}`.toLowerCase().includes(q)));
+  const by = $('#jobSort').value, ts = (d) => (d ? new Date(d).getTime() || 0 : 0);
+  const cmp = {
+    relevant: (a, b) => b.fit - a.fit || ts(b.postedTime) - ts(a.postedTime),
+    posted: (a, b) => ts(b.postedTime) - ts(a.postedTime) || b.fit - a.fit,
+    found: (a, b) => ts(b.firstSeen) - ts(a.firstSeen) || ts(b.postedTime) - ts(a.postedTime)
+  }[by];
+  list.sort((a, b) => (a.status === b.status ? 0 : a.status === 'open' ? -1 : 1) || cmp(a, b));
+  const open = jobs.filter((j) => j.status === 'open' && !j.hidden);
+  const today = new Date().toDateString();
+  $('#stats').innerHTML = [
+    [open.length, 'open roles'], [open.filter((j) => new Date(j.firstSeen).toDateString() === today).length, 'new today'],
+    [open.filter((j) => j.fit === 3).length, '★★★ roles'], [new Set(open.map((j) => j.company)).size, 'companies hiring']
+  ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('#jobRows').innerHTML = list.map((j) => `<tr style="${j.hidden ? 'opacity:.5' : ''}">
+    <td class="stars">${stars(j.fit)}</td><td>${esc(j.company)}</td>
+    <td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></td>
+    <td>${esc(j.location)}${j.remote ? ' <span class="pill">remote</span>' : ''}</td>
+    <td title="${j.postedApprox ? 'approximate' : ''}">${j.postedTime ? (j.postedApprox ? '~' : '') + fmt(j.postedTime) : ''}</td>
+    <td class="muted">${fmt(j.firstSeen)}</td>
+    <td>${j.status === 'open' ? '<span class="pill ok">open</span>' : '<span class="pill bad">closed</span>'}</td>
+    <td><button class="btn small" data-hide="${esc(j.id)}" data-h="${j.hidden ? 0 : 1}">${j.hidden ? 'Unhide' : 'Hide'}</button></td></tr>`).join('')
+    || `<tr><td colspan="8" class="muted" style="padding:20px">No roles yet. Press <b>Run now</b>.</td></tr>`;
+}
+['#jobSearch', '#jobStatus', '#jobFit', '#jobWithin', '#jobSort', '#showHidden'].forEach((s) => $(s).oninput = drawJobs);
+$('#jobRows').onclick = async (e) => {
+  const b = e.target.closest('[data-hide]'); if (!b) return;
+  await api('/api/jobs/hide', { id: b.dataset.hide, hidden: b.dataset.h === '1' });
+  const j = jobs.find((x) => x.id === b.dataset.hide); if (j) j.hidden = b.dataset.h === '1'; drawJobs();
+};
+$('#csvBtn').onclick = (e) => {
+  e.preventDefault();
+  const rows = jobs.filter((j) => j.status === 'open' && !j.hidden).map((j) => [j.fit, j.company, j.title, j.location, j.remote ? 'yes' : '', j.firstSeen, j.url]);
+  const csv = [['fit', 'company', 'title', 'location', 'remote', 'first_seen', 'url'], ...rows].map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'open-frontend-roles.csv'; a.click();
+};
+function drawRuns() {
+  $('#runRows').innerHTML = runs.map((r) => `<tr><td>${fmt(r.at)}</td><td>${r.ok}</td><td>${r.newJobs}</td><td>${r.closed}</td>
+    <td title="${esc(r.errors.join('\n'))}">${r.failed ? `<span class="pill bad">${r.failed}</span>` : 0}</td><td>${r.notFound}</td></tr>`).join('')
+    || '<tr><td colspan="6" class="muted">No runs yet.</td></tr>';
+}
+$('#resetJobs').onclick = async () => { if (confirm('Forget every role seen so far?')) { await api('/api/jobs/reset', {}); loadJobs(); toast('Cleared'); } };
+
+// ---------- Companies ----------
+let companies = [], systems = [];
+async function loadCompanies() {
+  ({ companies, systems } = await api('/api/companies'));
+  $('#coSystem').innerHTML = '<option value="">All systems</option>' + systems.map((s) => `<option>${s}</option>`).join('');
+  drawCompanies();
+}
+function drawCompanies() {
+  const q = $('#coSearch').value.toLowerCase(), sys = $('#coSystem').value;
+  $('#coCount').textContent = `${companies.filter((c) => c.enabled !== false).length} of ${companies.length} on`;
+  $('#coRows').innerHTML = companies.map((c, i) => {
+    if ((q && !c.name.toLowerCase().includes(q)) || (sys && c.system !== sys)) return '';
+    const d = c.discovered;
+    const found = c.system !== 'auto' ? '' : d ? (d.system ? `<span class="pill ok">${esc(d.system)}:${esc(d.id)}</span>` : '<span class="pill bad">none found</span>') : '<span class="muted">not checked yet</span>';
+    return `<tr data-i="${i}"><td><input type="checkbox" data-f="enabled" ${c.enabled !== false ? 'checked' : ''}></td>
+      <td><input type="text" data-f="name" value="${esc(c.name)}"></td>
+      <td><select data-f="system">${systems.map((s) => `<option ${s === c.system ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+      <td><input type="text" data-f="id" value="${esc(c.id)}" placeholder="${c.system === 'auto' ? 'not needed' : ''}"></td>
+      <td>${found}</td><td><button class="btn small" data-del="${i}">Remove</button></td></tr>`;
+  }).join('');
+}
+$('#coRows').oninput = (e) => {
+  const tr = e.target.closest('tr'), f = e.target.dataset.f; if (!tr || !f) return;
+  companies[+tr.dataset.i][f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  if (f === 'enabled') $('#coCount').textContent = `${companies.filter((c) => c.enabled !== false).length} of ${companies.length} on`;
+};
+$('#coRows').onclick = (e) => { const b = e.target.closest('[data-del]'); if (b && confirm(`Remove ${companies[+b.dataset.del].name}?`)) { companies.splice(+b.dataset.del, 1); drawCompanies(); } };
+$('#coSearch').oninput = drawCompanies; $('#coSystem').oninput = drawCompanies;
+$('#coAdd').onclick = () => { companies.unshift({ name: 'New company', system: 'auto', id: '', enabled: true }); $('#coSearch').value = ''; $('#coSystem').value = ''; drawCompanies(); $('#coRows input[data-f=name]').select(); };
+$('#coSave').onclick = async () => {
+  try { const r = await api('/api/companies', { companies: companies.map(({ discovered, ...c }) => c) }); toast(`Saved ${r.count} companies`); loadCompanies(); }
+  catch (e) { toast('Not saved: ' + e.message); }
+};
+$('#coReset').onclick = async () => { if (confirm('Replace your list with the default 310 companies?')) { await api('/api/companies/reset', {}); loadCompanies(); toast('Default list restored'); } };
+
+// ---------- Status ----------
+let wasRunning = false;
+async function refreshStatus() {
+  try {
+    const s = await api('/api/status');
+    $('#runBtn').disabled = s.running;
+    if (s.running) {
+      $('#statusText').textContent = `Running: ${s.done}/${s.total}${s.current ? ' · ' + s.current : ''}`;
+      $('#barFill').style.width = (s.total ? (100 * s.done / s.total) : 0) + '%';
+    } else {
+      $('#statusText').textContent = s.scheduleEnabled === false ? 'Idle · scheduled runs off' : `Idle · ${s.schedules.length} runs a day (${s.timezone})`;
+      $('#barFill').style.width = '0';
+      if (wasRunning) { loadJobs(); toast('Run finished'); }
+    }
+    wasRunning = s.running;
+  } catch { $('#statusText').textContent = 'Bot not reachable. Is it running?'; }
+}
+$('#runBtn').onclick = async () => { try { await api('/api/run', {}); toast('Run started'); refreshStatus(); } catch (e) { toast(e.message); } };
+
+// ---------- Radar ----------
+let radarJobs = [];
+async function loadRadar() {
+  const d = await api('/api/radar/jobs');
+  radarJobs = d.jobs;
+  const srcs = [...new Set(radarJobs.map((j) => j.source))].sort();
+  $('#radarSource').innerHTML = '<option value="">All sources</option>' + srcs.map((x) => `<option>${esc(x)}</option>`).join('');
+  $('#radarStatus').textContent = d.lastRun ? `last check ${fmt(new Date(d.lastRun.at).toISOString())}` : 'never checked';
+  drawRadar();
+}
+function drawRadar() {
+  const q = $('#radarSearch').value.toLowerCase(), src = $('#radarSource').value;
+  const list = radarJobs.filter((j) => !j.hidden && (!src || j.source === src) && (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q)));
+  $('#radarRows').innerHTML = list.map((j) => `<tr><td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></td>
+    <td>${esc(j.company)}</td><td>${esc(j.location)}</td><td><span class="pill">${esc(j.source)}</span></td><td class="muted">${fmt(new Date(j.firstSeen).toISOString())}</td></tr>`).join('')
+    || '<tr><td colspan="5" class="muted" style="padding:20px">No radar jobs yet. Press <b>Check now</b>.</td></tr>';
+}
+['#radarSearch', '#radarSource'].forEach((x) => $(x).oninput = drawRadar);
+const radarStart = async (mode) => {
+  try { await api('/api/radar/run', { mode }); toast('Radar check started; the list refreshes when it finishes.');
+    const t = setInterval(async () => { const s = await api('/api/radar/status'); if (!s.running) { clearInterval(t); loadRadar(); } }, 3000);
+  } catch (e) { toast(e.message); }
+};
+$('#radarRun').onclick = () => radarStart('check');
+$('#radarRescan').onclick = () => radarStart('rescan');
+document.querySelector('[data-tab="radar"]').addEventListener('click', () => loadRadar().catch((e) => toast(e.message)));
+
+loadSettings(); loadJobs(); refreshStatus();
+setInterval(refreshStatus, 2000);
+</script>
+</body>
+</html>
