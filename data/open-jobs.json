@@ -10,7 +10,7 @@
   "company": "Apple",
   "fit": 3,
   "firstSeen": "2026-12-14T11:05:23.000Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-14T11:31:34.174Z"
@@ -26,7 +26,7 @@
   "company": "DigitalOcean",
   "fit": 2,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:51:04.095Z"
@@ -42,7 +42,7 @@
   "company": "HighLevel",
   "fit": 2,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:50:57.365Z"
@@ -58,7 +58,7 @@
   "company": "Tekion",
   "fit": 2,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:51:28.381Z"
@@ -74,7 +74,7 @@
   "company": "Apple",
   "fit": 2,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:50:52.955Z"
@@ -90,7 +90,7 @@
   "company": "Bitwarden",
   "fit": 2,
   "firstSeen": "2026-12-11T10:27:10.289Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-14T11:32:56.768Z"
@@ -106,7 +106,7 @@
   "company": "Kaseya",
   "fit": 2,
   "firstSeen": "2026-12-11T10:27:10.289Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-14T11:32:53.501Z"
@@ -122,7 +122,7 @@
   "company": "6sense",
   "fit": 1,
   "firstSeen": "2026-12-17T11:11:08.181Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open"
  },
  {
@@ -136,7 +136,7 @@
   "company": "Rippling",
   "fit": 1,
   "firstSeen": "2026-12-17T09:29:51.774Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open"
  },
  {
@@ -150,7 +150,7 @@
   "company": "Okta",
   "fit": 1,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:50:59.631Z"
@@ -166,7 +166,7 @@
   "company": "Okta",
   "fit": 1,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:51:00.296Z"
@@ -182,7 +182,7 @@
   "company": "HighLevel",
   "fit": 1,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:50:58.065Z"
@@ -198,7 +198,7 @@
   "company": "Sprinto",
   "fit": 1,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:51:29.147Z"
@@ -214,7 +214,7 @@
   "company": "Rippling",
   "fit": 1,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:51:23.502Z"
@@ -230,7 +230,7 @@
   "company": "Apple",
   "fit": 1,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:51:05.748Z"
@@ -246,7 +246,7 @@
   "company": "6sense",
   "fit": 1,
   "firstSeen": "2026-12-16T05:48:50.447Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-16T05:51:30.720Z"
@@ -262,7 +262,7 @@
   "company": "HighRadius",
   "fit": 1,
   "firstSeen": "2026-12-11T10:27:10.289Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-14T11:32:54.951Z"
@@ -278,7 +278,7 @@
   "company": "Scopely",
   "fit": 1,
   "firstSeen": "2026-12-11T10:27:10.289Z",
-  "lastSeen": "2026-12-17T11:11:08.181Z",
+  "lastSeen": "2026-12-17T11:58:06.256Z",
   "status": "open",
   "applied": true,
   "appliedAt": "2026-12-14T11:31:41.056Z"
