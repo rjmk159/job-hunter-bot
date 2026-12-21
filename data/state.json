@@ -11,7 +11,7 @@
    "company": "HighRadius",
    "fit": 1,
    "firstSeen": "2026-12-11T10:27:10.289Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-14T11:32:54.951Z"
@@ -27,7 +27,7 @@
    "company": "Bitwarden",
    "fit": 2,
    "firstSeen": "2026-12-11T10:27:10.289Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-14T11:32:56.768Z"
@@ -43,7 +43,7 @@
    "company": "Kaseya",
    "fit": 2,
    "firstSeen": "2026-12-11T10:27:10.289Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-14T11:32:53.501Z"
@@ -59,7 +59,7 @@
    "company": "Scopely",
    "fit": 1,
    "firstSeen": "2026-12-11T10:27:10.289Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-14T11:31:41.056Z"
@@ -75,7 +75,7 @@
    "company": "Apple",
    "fit": 3,
    "firstSeen": "2026-12-14T11:05:23.000Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-14T11:31:34.174Z"
@@ -91,7 +91,7 @@
    "company": "Okta",
    "fit": 1,
    "firstSeen": "2026-12-16T05:48:50.447Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-16T05:50:59.631Z"
@@ -107,7 +107,7 @@
    "company": "Okta",
    "fit": 1,
    "firstSeen": "2026-12-16T05:48:50.447Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-16T05:51:00.296Z"
@@ -140,7 +140,7 @@
    "company": "HighLevel",
    "fit": 1,
    "firstSeen": "2026-12-16T05:48:50.447Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-16T05:50:58.065Z"
@@ -156,7 +156,7 @@
    "company": "HighLevel",
    "fit": 2,
    "firstSeen": "2026-12-16T05:48:50.447Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-16T05:50:57.365Z"
@@ -172,7 +172,7 @@
    "company": "Sprinto",
    "fit": 1,
    "firstSeen": "2026-12-16T05:48:50.447Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-16T05:51:29.147Z"
@@ -188,7 +188,7 @@
    "company": "Rippling",
    "fit": 1,
    "firstSeen": "2026-12-16T05:48:50.447Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-16T05:51:23.502Z"
@@ -204,7 +204,7 @@
    "company": "Tekion",
    "fit": 2,
    "firstSeen": "2026-12-16T05:48:50.447Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-16T05:51:28.381Z"
@@ -236,7 +236,7 @@
    "company": "Apple",
    "fit": 1,
    "firstSeen": "2026-12-16T05:48:50.447Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open",
    "applied": true,
    "appliedAt": "2026-12-16T05:51:05.748Z"
@@ -269,7 +269,7 @@
    "company": "Rippling",
    "fit": 1,
    "firstSeen": "2026-12-17T09:29:51.774Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open"
   },
   "gh:6sense:8473291": {
@@ -283,7 +283,7 @@
    "company": "6sense",
    "fit": 1,
    "firstSeen": "2026-12-17T11:11:08.181Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open"
   },
   "gh:purestorage:8440467": {
@@ -297,7 +297,7 @@
    "company": "Pure Storage",
    "fit": 2,
    "firstSeen": "2026-12-18T11:40:12.891Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open"
   },
   "gh:tripactions:8499135": {
@@ -311,7 +311,7 @@
    "company": "Navan",
    "fit": 2,
    "firstSeen": "2026-12-18T17:28:00.662Z",
-   "lastSeen": "2026-12-20T19:28:13.461Z",
+   "lastSeen": "2026-12-21T07:46:38.210Z",
    "status": "open"
   }
  },
@@ -1945,6 +1945,29 @@
   },
   {
    "at": "2026-12-20T19:28:13.461Z",
+   "ok": 205,
+   "failed": [
+    "Adobe: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "Salesforce: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "NVIDIA: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "Intel: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "PayPal: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "Mastercard: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "CrowdStrike: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "Autodesk: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "Sprinklr: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "Uniphore: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "Zendesk: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "BlackLine: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
+    "Altera: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm"
+   ],
+   "notFound": [],
+   "manual": 150,
+   "newJobs": 0,
+   "closed": 0
+  },
+  {
+   "at": "2026-12-21T07:46:38.210Z",
    "ok": 205,
    "failed": [
     "Adobe: skipped: Workday rate limit, retrying after 21 Dec, 7:09 pm",
